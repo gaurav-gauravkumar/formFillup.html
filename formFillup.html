@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Form</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 20px;
+      }
+      .form-box {
+        background: white;
+        padding: 20px;
+        max-width: 400px;
+        margin: auto;
+        border-radius: 10px;
+        box-shadow: 0 0 5px gray;
+      }
+      .form-box h2 {
+        text-align: center;
+      }
+      .form-group {
+        margin-bottom: 15px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+      input,
+      select {
+        width: 95%;
+        padding: 8px;
+        margin-top: 3px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      .btn {
+        background: blue;
+        color: white;
+        padding: 10px;
+        border: none;
+        width: 100%;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: darkblue;
+      }
+      .result {
+        margin-top: 20px;
+        padding: 10px;
+        border: 1px dashed gray;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-box">
+      <h2>Form Fillup</h2>
+      <form id="myForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" required />
+        </div>
+
+        <!-- Gender (Radio) -->
+        <div class="form-group">
+          <label>Gender</label>
+          <input type="radio" name="gender" value="Male" /> Male
+          <input type="radio" name="gender" value="Female" /> Female
+        </div>
+
+        <!-- City (Select) -->
+        <div class="form-group">
+          <label>City</label>
+          <select name="city" required>
+            <option value="">--Select--</option>
+            <option value="Patna">Patna</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Mumbai">Mumbai</option>
+          </select>
+        </div>
+
+        <!-- Interests (Checkbox) -->
+        <div class="form-group">
+          <label>Interests</label>
+          <input type="checkbox" name="interest" value="Coding" /> Coding
+          <input type="checkbox" name="interest" value="Music" /> Music
+          <input type="checkbox" name="interest" value="Sports" /> Sports
+        </div>
+
+        <button type="submit" class="btn">Submit</button>
+      </form>
+
+      <div class="result" id="resultBox"></div>
+    </div>
+
+    <script>
+      const form = document.getElementById("myForm");
+      const resultBox = document.getElementById("resultBox");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = form.name.value;
+        const gender = form.gender.value;
+        const city = form.city.value;
+
+        // multiple checkboxes
+        const interests = [];
+        form
+          .querySelectorAll('input[name="interest"]:checked')
+          .forEach((cb) => {
+            interests.push(cb.value);
+          });
+
+        resultBox.style.display = "block";
+        resultBox.innerHTML = `
+        <b>Name:</b> ${name}<br>
+        <b>Gender:</b> ${gender}<br>
+        <b>City:</b> ${city}<br>
+        <b>Interests:</b> ${interests.join(", ")}
+      `;
+      });
+    </script>
+  </body>
+</html>
